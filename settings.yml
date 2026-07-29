@@ -1,0 +1,34 @@
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "Product Hunter Search"
+  ban_time_on_fail: 5
+  max_ban_time_on_fail: 60
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "en-US"
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "change-me-with-SEARXNG_SECRET"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  method: GET
+
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 15.0
+
+engines:
+  - name: ahmia
+    disabled: true
+  - name: torch
+    disabled: true
+  - name: wikidata
+    disabled: true
