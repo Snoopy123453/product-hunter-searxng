@@ -20,9 +20,12 @@ search:
     - json
 
 server:
+  base_url: "https://product-hunter-searxng-kv1v.onrender.com/"
+  secret_key: "temporary-secret-overridden-by-render"
   limiter: false
   public_instance: false
   image_proxy: true
+  method: GET
 
 outgoing:
   request_timeout: 8.0
