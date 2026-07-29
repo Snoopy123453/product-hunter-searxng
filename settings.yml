@@ -1,34 +1,66 @@
-use_default_settings: true
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - bing
+      - brave
+      - google
+      - google images
+      - google news
+      - qwant
+      - mojeek
 
 general:
   debug: false
   instance_name: "Product Hunter Search"
-  ban_time_on_fail: 5
-  max_ban_time_on_fail: 60
 
 search:
   safe_search: 0
   autocomplete: ""
-  default_lang: "en-US"
   formats:
     - html
     - json
 
 server:
-  secret_key: "change-me-with-SEARXNG_SECRET"
+  secret_key: "change-me-with-environment-variable"
   limiter: false
   public_instance: false
-  image_proxy: false
-  method: GET
+  image_proxy: true
 
 outgoing:
   request_timeout: 8.0
   max_request_timeout: 15.0
+  pool_connections: 50
+  pool_maxsize: 20
 
 engines:
-  - name: ahmia
+  - name: duckduckgo
+    disabled: false
+    timeout: 6.0
+
+  - name: bing
+    disabled: false
+    timeout: 6.0
+
+  - name: brave
+    disabled: false
+    timeout: 6.0
+
+  - name: google
+    disabled: false
+    timeout: 6.0
+
+  - name: google images
+    disabled: false
+    timeout: 6.0
+
+  - name: google news
     disabled: true
-  - name: torch
-    disabled: true
-  - name: wikidata
-    disabled: true
+
+  - name: qwant
+    disabled: false
+    timeout: 6.0
+
+  - name: mojeek
+    disabled: false
+    timeout: 6.0
