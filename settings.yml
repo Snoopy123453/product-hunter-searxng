@@ -1,12 +1,16 @@
 use_default_settings:
   engines:
     keep_only:
-      - duckduckgo
       - bing
-      - brave
       - google
+      - startpage
       - qwant
       - mojeek
+      - yahoo
+      - wikipedia
+      - wikibooks
+      - github
+      - stackoverflow
 
 general:
   debug: false
@@ -15,17 +19,20 @@ general:
 search:
   safe_search: 0
   autocomplete: ""
+  ban_time_on_fail: 2
+  max_ban_time_on_fail: 30
+  suspended_times:
+    SearxEngineTooManyRequests: 60
+    SearxEngineAccessDenied: 300
+    SearxEngineCaptcha: 300
   formats:
     - html
     - json
 
 server:
-  base_url: "https://product-hunter-searxng-kv1v.onrender.com/"
-  secret_key: "temporary-secret-overridden-by-render"
   limiter: false
   public_instance: false
   image_proxy: true
-  method: GET
 
 outgoing:
   request_timeout: 8.0
